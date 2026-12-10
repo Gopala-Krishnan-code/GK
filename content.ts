@@ -18,22 +18,31 @@ export const INITIAL_CONTENT = {
         id: "memory-1",
         label: "Memory 1",
         imageUrl: memoryImageOne,
-        dateLabel: "A little moment",
-        message: "[Your personal message for this photograph]"
+        dateLabel: "Youth State",
+        message:
+          "Youth State event evalo jolly-ah irunthuchu. Full-ah fun pannittu, last-la train la vara time-la cards vilayaadom.... Naa kooda mam card-a paathu paathu, mam kitta maattikitten.... 😂 Appuram unakku vilayada theriyathunu sonna. Naa kooda unakku solli kuduthe.... Appuram namma rendu perum senthu mam card-a paathu, mam ah maattikka vachittu irunthom.....😂"
       },
       {
         id: "memory-2",
-        label: "Memory 2",
+        label: "Cross Country",
         imageUrl: memoryImageTwo,
         dateLabel: "A little moment",
-        message: "[Your personal message for this photograph]"
+        message: `One of the most beautiful days in my life... ❤️
+
+Antha rendu naal train journey un kooda ponathu... Appuram Youth State-ku pona appovum beach-la un peru eluthunen. Appovum nee thaan antha photo-va edutha. Aana unfortunately, antha photo tholanjitu...
+
+Cross Country appovum naan un peru eluthunatha nee thaan photo edutha...
+
+Antha memories ellam ippo nenacha kooda jolly ya eruku...`
       },
       {
         id: "memory-3",
-        label: "Memory 3",
+        label: "Burger Man",
         imageUrl: memoryImageThree,
         dateLabel: "A little moment",
-        message: "[Your personal message for this photograph]"
+        message: `Life-la second time burger saapten... 😂 Antha naal full-ah jolly-ah irunthen.
+
+Antha naal namma ellarum jolly-ah irunthom la... Rahul, Rahul-oda friend, naan, nee... ❤️`
       }
     ]
   },
@@ -90,6 +99,10 @@ Naan unna miss pannuven...Aana life-la unna miss panra idea enakku illa.....`,
 
   finalSurprise: {
     heading: "One Last Thing, Sorna 💚",
-    message: `This little world was made quietly, with all the memories, words and moments that mattered.\n\nWhatever today feels like, I hope it leaves you with a small smile and a little warmth.`,
+    message: `I keep myself busy, but God has His own ways of reminding me of you...
+
+Oru permission kedaikkuma? ❤️
+
+Lifetime un kooda onna life fu dra ... journey ah travel panna, happy-ah irukka, sandai poda, appuram antha sandaiya solve panna... Ella moments-layum un kooda irukka...As a life partner ah...`,
   }
 };;

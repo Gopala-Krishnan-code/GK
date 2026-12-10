@@ -20,29 +20,49 @@ export default function App() {
       if (!saved) return INITIAL_CONTENT;
 
       const savedContent = JSON.parse(saved);
-      const defaultImages = new Map(
-        INITIAL_CONTENT.memories.items.map((item) => [item.id, item.imageUrl])
+      const defaultMemories = new Map(
+        INITIAL_CONTENT.memories.items.map((item) => [item.id, item])
       );
+      const previousFinalMessage = `This little world was made quietly, with all the memories, words and moments that mattered.
+
+Whatever today feels like, I hope it leaves you with a small smile and a little warmth.`;
 
       return {
         ...savedContent,
         memories: {
           ...savedContent.memories,
-          items: savedContent.memories.items.map((item) => {
-            const defaultImage = defaultImages.get(item.id);
+          items: savedContent.memories.items.map((item, index) => {
+            const defaultMemory = defaultMemories.get(item.id);
             const message =
               typeof item.message === 'string'
-                ? item.message.replace(/&#x20;/gi, ' ')
-                : item.message;
+                ? item.message === '[Your personal message for this photograph]'
+                  ? defaultMemory?.message ?? item.message
+                  : item.message.replace(/&#x20;/gi, ' ')
+                : defaultMemory?.message ?? item.message;
 
             return {
               ...item,
+              label:
+                !item.label || item.label === `Memory ${index + 1}`
+                  ? defaultMemory?.label ?? item.label
+                  : item.label,
+              dateLabel:
+                !item.dateLabel || item.dateLabel === 'A little moment'
+                  ? defaultMemory?.dateLabel ?? item.dateLabel
+                  : item.dateLabel,
               message,
-              ...(defaultImage && item.imageUrl?.startsWith('/image/')
-                ? { imageUrl: defaultImage }
+              ...(defaultMemory && item.imageUrl?.startsWith('/image/')
+                ? { imageUrl: defaultMemory.imageUrl }
                 : {})
             };
           })
+        },
+        finalSurprise: {
+          ...savedContent.finalSurprise,
+          ...(savedContent.finalSurprise?.message === previousFinalMessage ||
+          !savedContent.finalSurprise?.message
+            ? { message: INITIAL_CONTENT.finalSurprise.message }
+            : {})
         }
       };
     } catch {
